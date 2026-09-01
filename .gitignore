@@ -3,6 +3,10 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
+.vscode/
+.idea/
 *.log
 .ipynb_checkpoints/
 .DS_Store
