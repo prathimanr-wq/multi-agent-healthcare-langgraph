@@ -1,0 +1,1 @@
+python -c "from src.graph import healthcare_graph; result=healthcare_graph.invoke({'question':'How can AI improve hospital patient scheduling?'}); print(result['final_report'])"

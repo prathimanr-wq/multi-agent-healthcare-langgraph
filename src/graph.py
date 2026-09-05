@@ -12,13 +12,33 @@ def create_final_report(state: HealthcareState) -> dict:
     """
 
     final_report = (
-        f"Healthcare Question:\n{state.get('question', '')}\n\n"
-        f"Research Findings:\n{state.get('research_findings', '')}\n\n"
-        f"Analysis:\n{state.get('analysis', '')}\n\n"
-        f"Recommendation:\n{state.get('recommendation', '')}\n\n"
-        f"Review Status:\n{state.get('review_status', '')}\n\n"
-        f"Review Feedback:\n{state.get('review_feedback', '')}"
-    )
+    "========================================\n"
+    "       AI HEALTHCARE ANALYSIS REPORT\n"
+    "========================================\n\n"
+    f"Healthcare Question:\n"
+    f"{state.get('question', '')}\n\n"
+    "----------------------------------------\n"
+    "1. RESEARCH FINDINGS\n"
+    "----------------------------------------\n"
+    f"{state.get('research_findings', '')}\n\n"
+    "----------------------------------------\n"
+    "2. ANALYSIS\n"
+    "----------------------------------------\n"
+    f"{state.get('analysis', '')}\n\n"
+    "----------------------------------------\n"
+    "3. RECOMMENDATION\n"
+    "----------------------------------------\n"
+    f"{state.get('recommendation', '')}\n\n"
+    "----------------------------------------\n"
+    "4. REVIEW\n"
+    "----------------------------------------\n"
+    f"Status: {state.get('review_status', '')}\n"
+    f"Feedback: {state.get('review_feedback', '')}\n"
+    f"Revision Count: {state.get('revision_count', 0)}\n\n"
+    "========================================\n"
+    "             END OF REPORT\n"
+    "========================================"
+)
 
     return {
         "final_report": final_report
@@ -27,9 +47,16 @@ def create_final_report(state: HealthcareState) -> dict:
 def route_after_review(state: HealthcareState) -> str:
     """
     Decide what to do after the Reviewer Agent.
+
+    Stop the revision loop after one revision attempt.
     """
 
     if state.get("review_status") == "approved":
+        return "final_report"
+
+    revision_count = state.get("revision_count", 0)
+
+    if revision_count >= 1:
         return "final_report"
 
     return "revision"

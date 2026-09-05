@@ -2,29 +2,34 @@ from typing import Any
 
 from .state import HealthcareState
 
-
 def reviewer_agent(state: HealthcareState) -> dict[str, Any]:
     """
     Reviewer Agent
 
-    Reviews the recommendation and provides a review status
-    and feedback.
+    Test 2:
+    - Reject the first review.
+    - Reject the second review.
+    - Approve only if somehow called after that.
     """
 
-    recommendation = state.get("recommendation", "")
+    revision_count = state.get("revision_count", 0)
 
-    if recommendation:
-        review_status = "approved"
-        review_feedback = "Recommendation reviewed successfully."
-
-    else:
+    if revision_count < 1:
         review_status = "needs_revision"
-        review_feedback = "Recommendation is missing."
-
+        review_feedback = (
+            f"Revision required. This is review attempt {revision_count + 1}. "
+            "Please improve the recommendation with more specific and practical details."
+        )
+    else:
+        review_status = "approved"
+        review_feedback ="Recommendation approved after revision."
+                          
     return {
         "review_status": review_status,
         "review_feedback": review_feedback
     }
+
+
 
 
 if __name__ == "__main__":
